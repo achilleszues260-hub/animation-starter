@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>2D Animation Demo - GSAP + Anime.js + Animate.css</title>
+<link rel="stylesheet" href="./node_modules/animate.css/animate.min.css">
+<style>
+  body { background:#0d1117; color:#e6edf3; font-family:sans-serif; padding:40px; }
+  .box { width:100px; height:100px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-weight:bold; margin:20px; }
+  #gsapBox { background:#22d3ee; }
+  #animeBox { background:#a78bfa; }
+  h2 { margin-top:40px; }
+</style>
+</head>
+<body>
+<h1>2D Animation Libraries Demo</h1>
+
+<h2>GSAP (bouncing)</h2>
+<div id="gsapBox" class="box">GSAP</div>
+
+<h2>Anime.js (rotating/pulsing)</h2>
+<div id="animeBox" class="box">Anime</div>
+
+<h2>Animate.css (entrance effects)</h2>
+<h1 class="animate__animated animate__bounceInDown">Animate.css works!</h1>
+<p class="animate__animated animate__fadeInUp">This paragraph faded in with Animate.css</p>
+
+<script type="module">
+  import { gsap } from './node_modules/gsap/index.js';
+  gsap.to("#gsapBox", { x: 300, duration: 2, repeat: -1, yoyo: true, ease: "power2.inOut" });
+
+  import { animate } from './node_modules/animejs/dist/modules/index.js';
+  animate('#animeBox', {
+    rotate: '1turn',
+    scale: [{ to: 1.2, duration: 1500 }, { to: 1, duration: 1500 }],
+    alternate: true,
+    loop: true,
+    ease: 'inOutQuad'
+  });
+</script>
+</body>
+</html>
